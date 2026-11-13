@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head('Lovers Sabor | Administrativo', 'admin')}"></head>
+
+<body class="admin-page">
+  <!-- ================= NAVBAR ================= -->
+
+  <nav class="navbar navbar-expand-lg fixed-top navbar-cafe">
+    <div class="container">
+
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+        <img th:src="@{/img/logo.png}" alt="Logo Lovers Sabor" class="logo-marca">
+        Lovers Sabor
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu"
+        aria-expanded="false" aria-label="Abrir menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+
+          <li class="nav-item"><a class="nav-link" th:href="@{/}">Home</a></li>
+          <li class="nav-item"><a class="nav-link" th:href="@{/produtos}">Produtos</a></li>
+          <li class="nav-item"><a class="nav-link" th:href="@{/pedidos}">Pedidos</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" th:href="@{/admin}">Administrativo</a></li>
+
+          <!-- Funcionário logado -->
+          <li class="nav-item somente-gerente">
+            <span class="nav-link usuario-admin">
+              <i class="bi bi-person-badge-fill"></i> <span id="nomeGerente">Gerente</span>
+            </span>
+          </li>
+          <li class="nav-item somente-gerente">
+            <a class="nav-link" href="#" id="btn-sair">
+              <i class="bi bi-box-arrow-right"></i> Sair
+            </a>
+          </li>
+
+          <!-- Visitante -->
+          <li class="nav-item somente-visitante">
+            <a class="nav-link" href="#loginFuncionario">
+              <i class="bi bi-person-badge-fill"></i> Login do funcionário
+            </a>
+          </li>
+
+        </ul>
+      </div>
+
+    </div>
+  </nav>
+
+
+  <!-- ================= PAINEL ADMINISTRATIVO ================= -->
+
+  <div class="admin-wrapper">
+
+    <!-- ================= CONTEÚDO ================= -->
+
+    <main class="admin-conteudo">
+
+      <!-- LOGIN DO FUNCIONÁRIO -->
+
+      <section class="func-login somente-visitante" id="loginFuncionario">
+        <div class="func-login-card">
+          <div class="func-login-icon"><i class="bi bi-person-badge-fill"></i></div>
+          <span class="section-title">Área restrita</span>
+          <h2>Login do <span>funcionário</span></h2>
+          <p>Entre com sua conta de gerente para acessar a gestão de pedidos.</p>
+
+          <form id="formLoginFuncionario" novalidate>
+            <div class="mb-3">
+              <label for="funcEmail" class="form-label">E-mail administrativo</label>
+              <input type="email" id="funcEmail" class="form-control" placeholder="gerente@loverssabor.com.br"
+                autocomplete="username">
+            </div>
+            <div class="mb-3">
+              <label for="funcSenha" class="form-label">Senha de acesso do gerente</label>
+              <div class="func-senha">
+                <input type="password" id="funcSenha" class="form-control" placeholder="Sua senha"
+                  autocomplete="current-password">
+                <button type="button" class="func-olho" id="funcOlho" aria-label="Mostrar senha">
+                  <i class="bi bi-eye-fill"></i>
+                </button>
+              </div>
+            </div>
+            <p class="func-erro" id="funcErro" role="alert"></p>
+            <button type="submit" class="btn btn-cafe btn-lg w-100 justify-content-center" id="funcBtn">
+              Entrar <i class="bi bi-arrow-right"></i>
+            </button>
+            <p class="text-center mt-3 mb-0">
+              <a th:href="@{/login}" class="link-cafe"><i class="bi bi-arrow-left"></i> Voltar ao login de clientes</a>
+            </p>
+          </form>
+        </div>
+      </section>
+
+
+      <!-- GESTÃO (somente gerente) -->
+
+      <div class="somente-gerente" id="painelGestao">
+
+        <!-- BOTÕES: ATENDIMENTO / FINALIZADOS -->
+
+        <div class="admin-abas" role="tablist" aria-label="Gestão de pedidos">
+          <button type="button" class="aba-btn ativo" role="tab" aria-selected="true" data-alvo="painel-atendimento">
+            <i class="bi bi-hourglass-split"></i> Em atendimento
+            <span class="menu-contador" id="contador-atendimento">4</span>
+          </button>
+          <button type="button" class="aba-btn" role="tab" aria-selected="false" data-alvo="painel-finalizados">
+            <i class="bi bi-check2-circle"></i> Finalizados
+            <span class="menu-contador" id="contador-finalizados">5</span>
+          </button>
+        </div>
+
+        <!-- RESUMO -->
+
+        <div class="row g-4 mb-4">
+
+          <div class="col-sm-6 col-xl-3">
+            <div class="resumo-card">
+              <div class="resumo-icon"><i class="bi bi-receipt"></i></div>
+              <div>
+                <span>Pedidos hoje</span>
+                <h3 id="resumo-total">9</h3>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-xl-3">
+            <div class="resumo-card">
+              <div class="resumo-icon"><i class="bi bi-hourglass-split"></i></div>
+              <div>
+                <span>Em atendimento</span>
+                <h3 id="resumo-atendimento">4</h3>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-xl-3">
+            <div class="resumo-card">
+              <div class="resumo-icon"><i class="bi bi-check2-circle"></i></div>
+              <div>
+                <span>Finalizados</span>
+                <h3 id="resumo-finalizados">5</h3>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-xl-3">
+            <div class="resumo-card">
+              <div class="resumo-icon"><i class="bi bi-cash-coin"></i></div>
+              <div>
+                <span>Faturamento</span>
+                <h3 id="resumo-faturamento">R$ 224,50</h3>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+
+        <!-- ================= ABA: EM ATENDIMENTO ================= -->
+
+        <section class="painel painel-atendimento ativo" id="painel-atendimento" role="tabpanel">
+
+          <div class="painel-header">
+            <div>
+              <span class="section-title">Administração</span>
+              <h2>Pedidos <span>em atendimento</span></h2>
+            </div>
+
+            <div class="input-busca">
+              <i class="bi bi-search"></i>
+              <input type="text" id="busca-atendimento" class="form-control" placeholder="Buscar pedido ou cliente"
+                aria-label="Buscar pedido em atendimento">
+            </div>
+          </div>
+
+
+          <div class="row g-4" id="lista-atendimento">
+
+            <!-- PEDIDO 1 -->
+
+            <div class="col-md-6 col-xxl-4">
+              <div class="pedido-card">
+
+                <div class="pedido-topo">
+                  <h4>Pedido #1024</h4>
+                  <span class="status status-novo">
+                    <i class="bi bi-bell-fill"></i>
+                    Novo
+                  </span>
+                </div>
+
+                <div class="pedido-cliente">
+                  <i class="bi bi-person-fill"></i>
+                  Ana Souza
+                  <span class="pedido-hora"><i class="bi bi-clock"></i> 14:32</span>
+                </div>
+
+                <ul class="pedido-itens">
+                  <li><span>2x Cappuccino</span> <span>R$ 24,00</span></li>
+                  <li><span>1x Pão de queijo</span> <span>R$ 8,50</span></li>
+                </ul>
+
+                <div class="pedido-info">
+                  <span><i class="bi bi-geo-alt-fill"></i> Mesa 05</span>
+                  <strong>R$ 32,50</strong>
+                </div>
+
+                <div class="pedido-acoes">
+                  <button type="button" class="btn btn-cafe btn-sm">
+                    <i class="bi bi-play-fill"></i>
+                    Iniciar preparo
+                  </button>
+                  <button type="button" class="btn btn-outline-cafe btn-sm">
+                    <i class="bi bi-x-lg"></i>
+                    Cancelar
+                  </button>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- PEDIDO 2 -->
+
+            <div class="col-md-6 col-xxl-4">
+              <div class="pedido-card">
+
+                <div class="pedido-topo">
+                  <h4>Pedido #1023</h4>
+                  <span class="status status-preparo">
+                    <i class="bi bi-fire"></i>
+                    Em preparo
+                  </span>
+                </div>
+
+                <div class="pedido-cliente">
+                  <i class="bi bi-person-fill"></i>
+                  Carlos Lima
+                  <span class="pedido-hora"><i class="bi bi-clock"></i> 14:25</span>
+                </div>
+
+                <ul class="pedido-itens">
+                  <li><span>1x Espresso duplo</span> <span>R$ 9,00</span></li>
+                  <li><span>1x Croissant</span> <span>R$ 12,00</span></li>
+                  <li><span>1x Bolo de cenoura</span> <span>R$ 10,00</span></li>
+                </ul>
+
+                <div class="pedido-info">
+                  <span><i class="bi bi-bag-fill"></i> Para viagem</span>
+                  <strong>R$ 31,00</strong>
+                </div>
+
+                <div class="pedido-acoes">
+                  <button type="button" class="btn btn-cafe btn-sm">
+                    <i class="bi bi-check-lg"></i>
+                    Marcar como pronto
+                  </button>
+                  <button type="button" class="btn btn-outline-cafe btn-sm">
+                    <i class="bi bi-x-lg"></i>
+                    Cancelar
+                  </button>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- PEDIDO 3 -->
+
+            <div class="col-md-6 col-xxl-4">
+              <div class="pedido-card">
+
+                <div class="pedido-topo">
+                  <h4>Pedido #1022</h4>
+                  <span class="status status-pronto">
+                    <i class="bi bi-cup-hot-fill"></i>
+                    Pronto
+                  </span>
+                </div>
+
+                <div class="pedido-cliente">
+                  <i class="bi bi-person-fill"></i>
+                  Juliana Alves
+                  <span class="pedido-hora"><i class="bi bi-clock"></i> 14:10</span>
+                </div>
+
+                <ul class="pedido-itens">
+                  <li><span>1x Latte gelado</span> <span>R$ 15,00</span></li>
+                  <li><span>1x Cookie</span> <span>R$ 7,00</span></li>
+                </ul>
+
+                <div class="pedido-info">
+                  <span><i class="bi bi-geo-alt-fill"></i> Mesa 12</span>
+                  <strong>R$ 22,00</strong>
+                </div>
+
+                <div class="pedido-acoes">
+                  <button type="button" class="btn btn-cafe btn-sm">
+                    <i class="bi bi-check2-all"></i>
+                    Finalizar
+                  </button>
+                  <button type="button" class="btn btn-outline-cafe btn-sm">
+                    <i class="bi bi-x-lg"></i>
+                    Cancelar
+                  </button>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- PEDIDO 4 -->
+
+            <div class="col-md-6 col-xxl-4">
+              <div class="pedido-card">
+
+                <div class="pedido-topo">
+                  <h4>Pedido #1021</h4>
+                  <span class="status status-preparo">
+                    <i class="bi bi-fire"></i>
+                    Em preparo
+                  </span>
+                </div>
+
+                <div class="pedido-cliente">
+                  <i class="bi bi-person-fill"></i>
+                  Pedro Martins
+                  <span class="pedido-hora"><i class="bi bi-clock"></i> 14:02</span>
+                </div>
+
+                <ul class="pedido-itens">
+                  <li><span>3x Mocha</span> <span>R$ 42,00</span></li>
+                </ul>
+
+                <div class="pedido-observacao">
+                  <i class="bi bi-chat-left-text-fill"></i>
+                  Um sem açúcar, por favor.
+                </div>
+
+                <div class="pedido-info">
+                  <span><i class="bi bi-geo-alt-fill"></i> Varanda - Mesa 03</span>
+                  <strong>R$ 42,00</strong>
+                </div>
+
+                <div class="pedido-acoes">
+                  <button type="button" class="btn btn-cafe btn-sm">
+                    <i class="bi bi-check-lg"></i>
+                    Marcar como pronto
+                  </button>
+                  <button type="button" class="btn btn-outline-cafe btn-sm">
+                    <i class="bi bi-x-lg"></i>
+                    Cancelar
+                  </button>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!-- ================= ABA: FINALIZADOS ================= -->
+
+        <section class="painel painel-finalizados" id="painel-finalizados" role="tabpanel">
+
+          <div class="painel-header">
+            <div>
+              <span class="section-title">Administração</span>
+              <h2>Pedidos <span>finalizados</span></h2>
+            </div>
+
+            <div class="input-busca">
+              <i class="bi bi-search"></i>
+              <input type="text" id="busca-finalizados" class="form-control" placeholder="Buscar pedido ou cliente"
+                aria-label="Buscar pedido finalizado">
+            </div>
+          </div>
+
+
+          <div class="tabela-card">
+
+            <div class="table-responsive">
+
+              <table class="table tabela-cafe align-middle mb-0">
+
+                <thead>
+                  <tr>
+                    <th scope="col">Pedido</th>
+                    <th scope="col">Cliente</th>
+                    <th scope="col">Itens</th>
+                    <th scope="col">Local</th>
+                    <th scope="col">Horário</th>
+                    <th scope="col">Total</th>
+                    <th scope="col">Status</th>
+                  </tr>
+                </thead>
+
+                <tbody id="tabela-finalizados">
+                  <tr>
+                    <td><strong>#1020</strong></td>
+                    <td>Mariana Costa</td>
+                    <td>2x Latte, 1x Brownie</td>
+                    <td>Mesa 08</td>
+                    <td>13:48</td>
+                    <td><strong>R$ 41,00</strong></td>
+                    <td><span class="status status-finalizado"><i class="bi bi-check2-all"></i> Entregue</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>#1019</strong></td>
+                    <td>Rafael Gomes</td>
+                    <td>1x Espresso</td>
+                    <td>Para viagem</td>
+                    <td>13:30</td>
+                    <td><strong>R$ 6,00</strong></td>
+                    <td><span class="status status-finalizado"><i class="bi bi-check2-all"></i> Entregue</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>#1018</strong></td>
+                    <td>Beatriz Rocha</td>
+                    <td>1x Chá gelado, 1x Torta de limão</td>
+                    <td>Mesa 02</td>
+                    <td>13:12</td>
+                    <td><strong>R$ 27,50</strong></td>
+                    <td><span class="status status-finalizado"><i class="bi bi-check2-all"></i> Entregue</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>#1017</strong></td>
+                    <td>Lucas Ferreira</td>
+                    <td>2x Cappuccino</td>
+                    <td>Para viagem</td>
+                    <td>12:55</td>
+                    <td><strong>R$ 24,00</strong></td>
+                    <td><span class="status status-cancelado"><i class="bi bi-x-circle"></i> Cancelado</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>#1016</strong></td>
+                    <td>Fernanda Dias</td>
+                    <td>1x Mocha, 1x Pão de queijo</td>
+                    <td>Varanda - Mesa 01</td>
+                    <td>12:40</td>
+                    <td><strong>R$ 22,50</strong></td>
+                    <td><span class="status status-finalizado"><i class="bi bi-check2-all"></i> Entregue</span></td>
+                  </tr>
+                </tbody>
+
+              </table>
+
+            </div>
+
+          </div>
+
+        </section>
+
+      </div><!-- /painelGestao -->
+
+    </main>
+
+  </div>
+
+  <!-- ================= FOOTER ================= -->
+
+  <footer th:replace="~{fragments/layout :: footer}"></footer>
+
+
+  <!-- Avisos -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toast-area"></div>
+
+  <!-- Script -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- JS -->
+  <script th:src="@{/js/script.js}"></script>
+  <script th:src="@{/js/admin.js}"></script>
+</body>
+
+</html>

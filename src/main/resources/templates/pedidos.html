@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head('Lovers Sabor | Meus Pedidos', 'pedidos')}"></head>
+
+<body class="pagina-pedidos">
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav class="navbar navbar-expand-lg fixed-top navbar-cafe">
+        <div class="container">
+
+            <a class="navbar-brand d-flex align-items-center gap-2" th:href="@{/}">
+                <img th:src="@{/img/logo.png}" alt="Logo Lovers Sabor" class="logo-marca">
+                Lovers Sabor
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menu">
+
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/}">
+                            Home 
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/produtos}">
+                            Produtos
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link active" th:href="@{/pedidos}">
+                            Pedidos
+                        </a>
+                    </li>
+
+                    <!-- Visível somente quando NÃO logado -->
+                    <li class="nav-item somente-deslogado">
+                        <a class="nav-link" th:href="@{/login}">
+                            Fazer Login
+                        </a>
+                    </li>
+
+                    <!-- Visível somente quando logado -->
+                    <li class="nav-item dropdown somente-logado">
+                        <a class="nav-link dropdown-toggle usuario-nav" href="#" role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            <span class="avatar-usuario" data-usuario-inicial>?</span>
+                            <span data-usuario-nome>Usuário</span>
+                        </a>
+
+                        <ul class="dropdown-menu dropdown-menu-end dropdown-cafe">
+                            <li>
+                                <a class="dropdown-item" th:href="@{/pedidos}">
+                                    <i class="bi bi-bag-check-fill"></i>
+                                    Meus pedidos
+                                </a>
+                            </li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li>
+                                <button class="dropdown-item item-sair" type="button" data-bs-toggle="modal"
+                                    data-bs-target="#modalSair">
+                                    <i class="bi bi-box-arrow-right"></i>
+                                    Sair
+                                </button>
+                            </li>
+                        </ul>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+    </nav>
+
+
+    <!-- ================= HEADER DA PÁGINA ================= -->
+
+    <header class="pedidos-hero">
+
+        <div class="container">
+
+            <span class="mini-title">
+                <i class="bi bi-bag-heart-fill"></i>
+                Área do cliente
+            </span>
+
+            <h1>
+                Meus
+                <span>pedidos</span>
+            </h1>
+
+            <p class="somente-logado">
+                Olá, <strong data-usuario-nome>Usuário</strong>! Acompanhe aqui o status
+                e o histórico de todos os seus pedidos.
+            </p>
+
+            <p class="somente-deslogado">
+                Entre na sua conta para acompanhar o status e o histórico dos seus pedidos.
+            </p>
+
+        </div>
+
+    </header>
+
+
+    <main class="pedidos-main">
+
+        <div class="container">
+
+            <!-- ================= ACESSO RESTRITO (NÃO LOGADO) ================= -->
+
+            <section class="acesso-restrito somente-deslogado">
+
+                <div class="acesso-card">
+
+                    <div class="acesso-icon">
+                        <i class="bi bi-lock-fill"></i>
+                    </div>
+
+                    <h2>Acesso restrito</h2>
+
+                    <p>
+                        Você precisa estar logado para visualizar seus pedidos.
+                        Faça login para continuar.
+                    </p>
+
+                    <a th:href="@{/login(redirect='pedidos')}" class="btn btn-cafe btn-lg">
+                        Fazer login
+                        <i class="bi bi-box-arrow-in-right"></i>
+                    </a>
+
+                    <a th:href="@{/}" class="link-voltar">
+                        <i class="bi bi-arrow-left"></i>
+                        Voltar para o início
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= CONTEÚDO (LOGADO) ================= -->
+
+            <section class="somente-logado">
+
+                <div class="row g-4">
+
+                    <!-- ========== SIDEBAR / PERFIL ========== -->
+
+                    <aside class="col-lg-4 col-xl-3">
+
+                        <div class="perfil-card">
+
+                            <div class="perfil-avatar" data-usuario-inicial>?</div>
+
+                            <h3 data-usuario-nome>Usuário</h3>
+
+                            <p class="perfil-email" data-usuario-email>usuario@email.com</p>
+
+                            <ul class="perfil-resumo">
+                                <li>
+                                    <span id="resumoTotal">0</span>
+                                    <small>Pedidos</small>
+                                </li>
+                                <li>
+                                    <span id="resumoAndamento">0</span>
+                                    <small>Em andamento</small>
+                                </li>
+                            </ul>
+
+                            <a th:href="@{/produtos}" class="btn btn-cafe w-100 justify-content-center">
+                                <i class="bi bi-cup-hot-fill"></i>
+                                Novo pedido
+                            </a>
+
+                            <button type="button" class="btn btn-sair w-100" data-bs-toggle="modal"
+                                data-bs-target="#modalSair">
+                                <i class="bi bi-box-arrow-right"></i>
+                                Sair da conta
+                            </button>
+
+                        </div>
+
+                    </aside>
+
+
+                    <!-- ========== LISTA DE PEDIDOS ========== -->
+
+                    <div class="col-lg-8 col-xl-9">
+
+                        <div class="pedidos-topo">
+
+                            <div>
+                                <span class="section-title">Histórico</span>
+                                <h2>Seus <span>pedidos</span></h2>
+                            </div>
+
+                            <div class="filtros-pedidos" role="group" aria-label="Filtrar pedidos">
+                                <button type="button" class="filtro ativo" data-filtro="todos">Todos</button>
+                                <button type="button" class="filtro" data-filtro="preparo">Em preparo</button>
+                                <button type="button" class="filtro" data-filtro="entregue">Entregues</button>
+                                <button type="button" class="filtro" data-filtro="cancelado">Cancelados</button>
+                            </div>
+
+                        </div>
+
+                        <div id="listaPedidos" class="lista-pedidos">
+                            <!-- Pedidos inseridos via JavaScript -->
+                        </div>
+
+                        <div id="pedidosVazio" class="pedidos-vazio d-none">
+                            <i class="bi bi-cup"></i>
+                            <h3>Nenhum pedido encontrado</h3>
+                            <p>Que tal pedir um cafezinho agora?</p>
+                            <a th:href="@{/produtos}" class="btn btn-cafe">
+                                Ver produtos
+                                <i class="bi bi-arrow-right"></i>
+                            </a>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- ================= MODAL SAIR ================= -->
+
+    <div class="modal fade modal-cafe" id="modalSair" tabindex="-1" aria-labelledby="modalSairLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+
+                <div class="modal-body text-center">
+
+                    <div class="acesso-icon">
+                        <i class="bi bi-box-arrow-right"></i>
+                    </div>
+
+                    <h3 id="modalSairLabel">Deseja sair?</h3>
+
+                    <p>Você precisará fazer login novamente para acessar seus pedidos.</p>
+
+                    <div class="modal-acoes">
+                        <button type="button" class="btn btn-cancelar" data-bs-dismiss="modal">
+                            Cancelar
+                        </button>
+                        <button type="button" class="btn btn-cafe" id="btnConfirmarSair">
+                            Sair
+                            <i class="bi bi-box-arrow-right"></i>
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer th:replace="~{fragments/layout :: footer}"></footer>
+
+    <!-- Script -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JS -->
+    <script th:src="@{/js/script.js}"></script>
+    <script th:src="@{/js/pedidos.js}"></script>
+</body>
+
+</html>
