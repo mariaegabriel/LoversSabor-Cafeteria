@@ -1,0 +1,711 @@
+/* ==================== PÁGINA DE PRODUTOS ==================== */
+.pagina-produtos {
+    background-color: #fafafa;
+}
+
+.menu-page {
+    padding: 4rem 0 5rem;
+}
+
+/* ---------- Botão "Meu pedido" (navbar) ---------- */
+
+.btn-meu-pedido {
+    padding: 0.55rem 1.25rem;
+}
+
+.btn-meu-pedido span {
+    color: inherit;
+}
+
+.contador-pedido {
+    background: var(--cream);
+    color: var(--chocolate) !important;
+    border-radius: 50px;
+    min-width: 1.5rem;
+    padding: 0 0.4rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+/* ---------- Filtros ---------- */
+
+.filter-row {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 3rem;
+}
+
+.filter-btn {
+    background: white;
+    border: 1px solid var(--cream);
+    color: var(--cafe-principal);
+    border-radius: 50px;
+    padding: 0.5rem 1.4rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.filter-btn:hover {
+    border-color: var(--cafe-light);
+}
+
+.filter-btn.active {
+    background: var(--gradient-cafe);
+    border-color: transparent;
+    color: white;
+    box-shadow: 0 4px 12px rgba(107, 78, 55, 0.25);
+}
+
+/* ---------- Categorias ---------- */
+
+.category {
+    margin-bottom: 4rem;
+}
+
+.categoria-titulo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+}
+
+.categoria-titulo i {
+    font-size: 1.8rem;
+    background: var(--gradient-cafe);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.categoria-titulo h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* ---------- Cards de produto ---------- */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+.product-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 5px 20px rgba(107, 78, 55, 0.08);
+    border-bottom: 4px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(107, 78, 55, 0.15);
+    border-bottom-color: var(--cafe-light);
+}
+
+.product-image {
+    height: 210px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.8rem;
+    color: rgba(255, 255, 255, 0.9);
+    background: var(--gradient-cafe);
+}
+
+.product-image.warm {
+    background: var(--gradient-cafe-dark);
+}
+
+.product-image.cold {
+    background: linear-gradient(135deg, #8B6F47 0%, #C8B49A 100%);
+}
+
+.product-image.bakery {
+    background: linear-gradient(135deg, #A0826D 0%, #D4A574 100%);
+}
+
+.product-image.savory {
+    background: linear-gradient(135deg, #6F4E37 0%, #C8936B 100%);
+}
+
+.product-image.dessert {
+    background: linear-gradient(135deg, #8E5B4A 0%, #D4A08A 100%);
+}
+
+.product-image.healthy {
+    background: linear-gradient(135deg, #7A7148 0%, #BDB38A 100%);
+}
+
+.product-image.retail {
+    background: var(--gradient-cafe);
+}
+
+.product-info {
+    padding: 1.5rem 1.5rem 1rem;
+    flex: 1;
+}
+
+.product-info h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+}
+
+.product-info p {
+    font-size: 0.92rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+.product-info .price {
+    display: inline-block;
+    color: var(--cafe-principal);
+    background: var(--cream);
+    padding: 0.35rem 0.9rem;
+    border-radius: 50px;
+    font-weight: 700;
+}
+
+.select-btn {
+    margin: 0 1.5rem 1.5rem;
+    border: none;
+    border-radius: 50px;
+    padding: 0.75rem 1.5rem;
+    background: var(--gradient-cafe);
+    color: white;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+}
+
+.select-btn:hover {
+    background: var(--gradient-cafe-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(107, 78, 55, 0.3);
+}
+
+.select-btn:disabled {
+    background: var(--success);
+    opacity: 1;
+}
+
+/* ---------- Painel "Meu pedido" ---------- */
+
+.carrinho-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(74, 55, 40, 0.55);
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s ease;
+    z-index: 1040;
+}
+
+.carrinho-painel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: min(400px, 100%);
+    height: 100vh;
+    background: #fafafa;
+    padding: 1.5rem;
+    overflow-y: auto;
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+    z-index: 1045;
+    box-shadow: -10px 0 30px rgba(74, 55, 40, 0.25);
+}
+
+body.carrinho-aberto {
+    overflow: hidden;
+}
+
+body.carrinho-aberto .carrinho-overlay {
+    opacity: 1;
+    visibility: visible;
+}
+
+body.carrinho-aberto .carrinho-painel {
+    transform: translateX(0);
+}
+
+.carrinho-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+}
+
+.carrinho-topo h2 {
+    font-size: 1.4rem;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.carrinho-fechar {
+    border: none;
+    background: white;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    color: var(--chocolate);
+    box-shadow: 0 2px 8px rgba(107, 78, 55, 0.12);
+}
+
+.carrinho-itens {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1rem;
+}
+
+.carrinho-itens li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    background: white;
+    border-radius: 15px;
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.6rem;
+    box-shadow: 0 2px 10px rgba(107, 78, 55, 0.06);
+}
+
+.carrinho-itens strong {
+    color: var(--chocolate);
+}
+
+.carrinho-itens small {
+    display: block;
+    color: var(--cafe-claro);
+}
+
+.carrinho-qtd {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.carrinho-qtd button {
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 50%;
+    background: var(--cream);
+    color: var(--chocolate);
+    font-weight: 700;
+}
+
+.carrinho-qtd button:hover {
+    background: var(--cafe-light);
+    color: white;
+}
+
+.carrinho-vazio {
+    text-align: center;
+    padding: 2.5rem 0.5rem;
+}
+
+.carrinho-vazio i {
+    display: block;
+    font-size: 2.5rem;
+    margin-bottom: 0.6rem;
+    color: var(--cafe-light);
+}
+
+.carrinho-form label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--chocolate);
+    margin: 0.75rem 0 0.35rem;
+}
+
+.carrinho-form select,
+.carrinho-form input,
+.carrinho-form textarea {
+    width: 100%;
+    border: 2px solid var(--cream);
+    border-radius: 12px;
+    padding: 0.6rem 0.9rem;
+    font-family: inherit;
+    background: white;
+}
+
+.carrinho-form select:focus,
+.carrinho-form input:focus,
+.carrinho-form textarea:focus {
+    outline: none;
+    border-color: var(--cafe-light);
+}
+
+.carrinho-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.2rem;
+    margin: 1.25rem 0 0.5rem;
+    padding-top: 1rem;
+    border-top: 1px dashed var(--cream);
+}
+
+.carrinho-total strong {
+    color: var(--cafe-principal);
+}
+
+.carrinho-erro {
+    color: #b23b3b;
+    min-height: 1.2em;
+    font-size: 0.9rem;
+}
+
+.carrinho-form .select-btn {
+    width: 100%;
+    margin: 0 0 0.6rem;
+}
+
+.carrinho-limpar {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: var(--cafe-claro);
+    text-decoration: underline;
+    font-size: 0.9rem;
+}
+
+/* ---------- Responsivo ---------- */
+
+@media (max-width: 991px) {
+    .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .btn-meu-pedido {
+        margin-top: 0.5rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .categoria-titulo h2 {
+        font-size: 1.6rem;
+    }
+}
+
+
+/* ==================== ACRESCENTADOS ==================== */
+
+/* ---------- Imagens dos cards (todas do mesmo tamanho) ---------- */
+
+.product-image.com-foto {
+    padding: 0;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.06);
+}
+
+/* ---------- Tipo de atendimento (balcão / mesas / delivery) ---------- */
+
+.atendimento {
+    margin-bottom: 3rem;
+    text-align: center;
+}
+
+.atendimento-titulo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 1.25rem;
+}
+
+.atendimento-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    max-width: 860px;
+    margin: 0 auto;
+}
+
+.atendimento-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    background: white;
+    border: 2px solid var(--cream);
+    border-radius: 15px;
+    padding: 1.25rem 1rem;
+    color: var(--chocolate);
+    box-shadow: 0 5px 20px rgba(107, 78, 55, 0.06);
+    transition: all 0.3s ease;
+}
+
+.atendimento-card i {
+    font-size: 1.9rem;
+    color: var(--cafe-principal);
+}
+
+.atendimento-card strong {
+    font-size: 1.05rem;
+}
+
+.atendimento-card span {
+    font-size: 0.85rem;
+    color: var(--cafe-claro);
+    line-height: 1.4;
+}
+
+.atendimento-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--cafe-light);
+}
+
+.atendimento-card.ativo {
+    background: var(--gradient-cafe);
+    border-color: transparent;
+    box-shadow: 0 8px 20px rgba(107, 78, 55, 0.25);
+}
+
+.atendimento-card.ativo i,
+.atendimento-card.ativo strong,
+.atendimento-card.ativo span {
+    color: white;
+}
+
+/* ---------- Busca + filtros ---------- */
+
+.filtros-produtos {
+    margin-bottom: 3rem;
+}
+
+.filtros-produtos .filter-row {
+    margin-bottom: 0;
+}
+
+.busca-produtos {
+    position: relative;
+    max-width: 480px;
+    margin: 0 auto 1.5rem;
+}
+
+.busca-produtos i {
+    position: absolute;
+    left: 1.1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--cafe-claro);
+    pointer-events: none;
+}
+
+.busca-produtos input {
+    border: 2px solid var(--cream);
+    border-radius: 50px;
+    padding: 0.7rem 1.2rem 0.7rem 2.8rem;
+    background: white;
+    box-shadow: none;
+}
+
+.busca-produtos input:focus {
+    border-color: var(--cafe-light);
+    box-shadow: 0 0 0 0.2rem rgba(107, 78, 55, 0.12);
+}
+
+.sem-resultados {
+    text-align: center;
+    padding: 3rem 1rem;
+}
+
+.sem-resultados i {
+    display: block;
+    font-size: 3rem;
+    margin-bottom: 0.75rem;
+    color: var(--cafe-light);
+}
+
+/* ---------- Painel: opções de atendimento ---------- */
+
+.atendimento-opcoes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+}
+
+.carrinho-form .atendimento-opcao {
+    position: relative;
+    margin: 0;
+    font-weight: 500;
+}
+
+.carrinho-form .atendimento-opcao input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    padding: 0;
+    border: 0;
+}
+
+.atendimento-opcao span {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+    background: white;
+    border: 2px solid var(--cream);
+    border-radius: 12px;
+    padding: 0.6rem 0.25rem;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.atendimento-opcao span i {
+    font-size: 1.25rem;
+    color: var(--cafe-principal);
+}
+
+.atendimento-opcao input:checked+span {
+    background: var(--gradient-cafe);
+    border-color: transparent;
+    color: white;
+}
+
+.atendimento-opcao input:checked+span i {
+    color: white;
+}
+
+.atendimento-opcao input:focus-visible+span {
+    outline: 2px solid var(--cafe-light);
+    outline-offset: 2px;
+}
+
+/* ---------- Painel: sucesso ---------- */
+
+.carrinho-sucesso {
+    text-align: center;
+    padding: 2rem 0.5rem;
+}
+
+.carrinho-sucesso>i {
+    display: block;
+    font-size: 3rem;
+    color: var(--success, #4a8f5b);
+    margin-bottom: 0.5rem;
+}
+
+.carrinho-sucesso .select-btn {
+    width: 100%;
+    margin: 1rem 0 0;
+}
+
+/* ---------- Responsivo (acrescentados) ---------- */
+
+@media (max-width: 767px) {
+    .atendimento-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .atendimento-card {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        text-align: left;
+    }
+
+    .atendimento-card span {
+        flex-basis: 100%;
+        text-align: center;
+    }
+
+    /* produtos-extra.css — estados do painel "Meu pedido" e filtros (carregar depois de produtos.css) */
+
+    .carrinho-overlay.is-aberto {
+        display: block !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        pointer-events: auto !important;
+    }
+
+    .carrinho-painel.is-aberto {
+        display: flex !important;
+        transform: none !important;
+        right: 0 !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+    }
+
+    .item-pedido {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: .75rem 0;
+        border-bottom: 1px solid #eadfd2;
+        list-style: none;
+    }
+
+    .item-info {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .item-info span {
+        color: #8a6f5a;
+        font-size: .9rem;
+    }
+
+    .item-qtd {
+        display: flex;
+        align-items: center;
+        gap: .6rem;
+    }
+
+    .item-qtd button {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        border: 1px solid #5a3a26;
+        background: #fff;
+        color: #5a3a26;
+        font-weight: 700;
+        line-height: 1;
+        cursor: pointer;
+    }
+
+    .item-qtd button:hover {
+        background: #5a3a26;
+        color: #fff;
+    }
+
+    .select-btn.adicionado {
+        background: #3f7d4e !important;
+        border-color: #3f7d4e !important;
+        color: #fff !important;
+    }
+}

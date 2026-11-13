@@ -1,0 +1,193 @@
+:root {
+  --bs-link-color: #c8ad86;
+  --bs-link-color-rgb: 200, 173, 134;
+  --bs-link-hover-color: #a98c63;
+  --bs-link-hover-color-rgb: 169, 140, 99;
+}
+
+a,
+.link-cafe {
+  color: #c8ad86;
+}
+
+a:hover,
+.link-cafe:hover {
+  color: #a98c63;
+}
+
+.pedido-card {
+  transition: opacity .25s ease, transform .25s ease, box-shadow .2s ease;
+}
+
+.pedido-card.saindo {
+  opacity: 0;
+  transform: scale(.96);
+}
+
+.nova-linha {
+  animation: destaque-linha 1.6s ease;
+}
+
+@keyframes destaque-linha {
+  from {
+    background-color: rgba(212, 175, 55, .35);
+  }
+
+  to {
+    background-color: transparent;
+  }
+}
+
+.vazio-estado {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  margin: 0;
+  color: #8a6f5a;
+  font-weight: 500;
+}
+
+.btn:focus-visible,
+.input-busca input:focus-visible,
+.menu-item:focus-visible {
+  outline: 3px solid rgba(212, 175, 55, .6);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .pedido-card,
+  .nova-linha {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* ===== Estado de acesso ===== */
+.is-gerente .somente-visitante,
+.is-visitante .somente-gerente {
+  display: none !important;
+}
+
+/* ===== Layout sem menu lateral ===== */
+.admin-sidebar {
+  display: none !important;
+}
+
+.admin-wrapper {
+  display: block !important;
+  padding-top: 110px !important;
+  min-height: 70vh;
+}
+
+.admin-conteudo {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto !important;
+  padding: 1.5rem 1.5rem 3rem !important;
+}
+
+/* ===== Botões das abas (topo do main) ===== */
+.admin-abas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-bottom: 1.75rem;
+}
+
+.aba-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .75rem 1.4rem;
+  border-radius: 50px;
+  cursor: pointer;
+  background: #fff;
+  color: #5a3a26;
+  border: 2px solid #e3d3c1;
+  font-weight: 600;
+  transition: all .2s ease;
+}
+
+.aba-btn:hover {
+  border-color: #5a3a26;
+}
+
+.aba-btn.ativo {
+  background: #5a3a26;
+  color: #fff;
+  border-color: #5a3a26;
+  box-shadow: 0 6px 16px rgba(90, 58, 38, .25);
+}
+
+.aba-btn .menu-contador {
+  margin-left: .2rem;
+}
+
+/* ===== Painéis (um por vez) ===== */
+.painel {
+  display: none !important;
+}
+
+.painel.ativo {
+  display: block !important;
+}
+
+/* ===== Login do funcionário ===== */
+.func-login {
+  display: flex;
+  justify-content: center;
+  padding: 1rem 0 2rem;
+}
+
+.func-login-card {
+  width: 100%;
+  max-width: 440px;
+  text-align: center;
+  background: #fff;
+  border-radius: 20px;
+  padding: 2.25rem 2rem;
+  box-shadow: 0 12px 35px rgba(60, 35, 20, .12);
+}
+
+.func-login-card form {
+  text-align: left;
+  margin-top: 1.5rem;
+}
+
+.func-login-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1.7rem;
+  color: #fff;
+  background: #5a3a26;
+}
+
+.func-erro {
+  color: #b3261e;
+  font-size: .9rem;
+  min-height: 1.3rem;
+  margin: 0 0 .5rem;
+}
+
+/* ===== Login do gerente: olho, erro, animação ===== */
+.func-senha { position: relative; }
+.func-senha .form-control { padding-right: 3rem; }
+.func-olho {
+  position: absolute; right: .5rem; top: 50%; transform: translateY(-50%);
+  width: 2.4rem; height: 2.4rem; border: 0; background: none; border-radius: 50%;
+  display: grid; place-items: center; cursor: pointer; color: #8a6f5a;
+}
+.func-olho:hover { color: #5a3a26; }
+.func-login .form-control.is-invalid { border-color: #b3261e; background-image: none; }
+.func-login-card.tremer { animation: tremer .4s ease; }
+@keyframes tremer {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+}
+.func-login .btn:disabled { opacity: .7; cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) { .func-login-card.tremer { animation: none; } }
